@@ -28,3 +28,7 @@ Existing repository-root static asset layout is preserved so the current deploym
 After each deployment, test /, /about, /experience, /projects, /skills, /credentials, /contact, an unknown route, refresh/deep links, mobile navigation, and a single contact submission plus inbox receipt.
 
 For local preview use a static server with clean URL support (e.g. Wrangler dev with a suitable static assets configuration); opening individual files directly will not resolve absolute routes.
+
+## V4 visual system
+
+Editorial research portfolio, inspired by the Canva design brief: https://canva.link/x8usa2jwwsdmgzo . Warm paper and dark forest themes, serif headings, numbered work entries and an original conceptual ChronoSync workflow. Native HTML/CSS/JS, no new dependencies. Change design tokens in assets/site.css. Keep assets/theme.js before CSS and preserve the themeToggle button in the shared header; it follows the operating system until explicitly switched and persists preference in localStorage. The #chronosync, #kql and #pysecure links are optional in-page anchors within /projects, not hash-based page routing. Contact form and provider configuration are unchanged.
