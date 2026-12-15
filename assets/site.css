@@ -41,5 +41,17 @@ p{color:var(--muted);margin-bottom:15px}strong{color:var(--ink)}
 @media(max-width:480px){.wrap{width:calc(100% - 32px)}.brand{gap:7px;font-size:.83rem}.nav-inner{gap:7px}.theme-toggle,.menu{padding:7px 9px}.nav-links{gap:3px 15px}.nav-links a{font-size:.81rem}.grid,.skill-grid,.credential-list{grid-template-columns:1fr}.research-figure,.contact-grid .card:last-child{padding:18px}.section-heading{align-items:start;flex-direction:column;gap:10px}.work-list li{grid-template-columns:25px minmax(0,1fr) 32px;gap:10px}.work-arrow{width:32px;height:32px}.work-list .meta{font-size:.64rem}.work-list p:not(.meta){font-size:.9rem}.profiles{gap:9px 13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 
-/* Isolated live profile badge; works with both site themes. */
-.thm-profile-badge{margin-top:22px;max-width:100%;min-width:0}.thm-profile-badge iframe{display:block;width:350px;max-width:100%;height:110px;border:0;background:transparent}.thm-profile-badge>a{display:inline-block;margin-top:4px;font-size:.8rem;color:var(--muted);text-underline-offset:3px}
+
+/* TryHackMe / dedicated profile showcase. The official embed creates its own frame. */
+.thm-showcase{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,64px)}
+.thm-showcase-copy h2{margin-bottom:12px}
+.thm-showcase-copy p:not(.eyebrow){max-width:40ch}
+.thm-showcase-media{min-width:0;width:100%;max-width:540px}
+.thm-live-badge{width:100%;min-width:0;min-height:0}
+.thm-live-badge iframe{display:block!important;width:100%!important;max-width:100%!important;height:230px!important;min-height:230px!important;border:0!important;margin:0!important;overflow:hidden}
+.thm-live-badge img,.thm-live-badge svg{display:block;max-width:100%;height:auto}
+.thm-badge-fallback{margin-top:10px;font-size:.8rem;color:var(--muted)}
+.thm-badge-fallback summary{cursor:pointer;width:fit-content}
+.thm-badge-fallback p{margin:8px 0 0}
+@media(max-width:760px){.thm-showcase{grid-template-columns:1fr;gap:20px}.thm-showcase-media{max-width:500px}}
+@media(max-width:480px){.thm-live-badge iframe{height:220px!important;min-height:220px!important}}
