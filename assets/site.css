@@ -55,3 +55,15 @@ p{color:var(--muted);margin-bottom:15px}strong{color:var(--ink)}
 .thm-badge-fallback p{margin:8px 0 0}
 @media(max-width:760px){.thm-showcase{grid-template-columns:1fr;gap:20px}.thm-showcase-media{max-width:500px}}
 @media(max-width:480px){.thm-live-badge iframe{height:220px!important;min-height:220px!important}}
+
+/* Visible profile card remains usable even if a third-party badge is blocked. */
+.thm-badge-card{display:block;width:100%;max-width:540px;min-width:0;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:5px;overflow:hidden}
+.thm-badge-card:hover{border-color:var(--accent);text-decoration:none}
+.thm-badge-local{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:9px;text-align:center}
+.thm-badge-kicker{align-self:flex-start;color:var(--muted);font:.72rem var(--mono)}
+.thm-badge-monogram{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:1.35rem var(--serif)}
+.thm-badge-local strong{font-size:1.2rem}
+.thm-badge-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;color:var(--muted);font-size:.9rem}
+.thm-badge-local small{font-size:.7rem;color:var(--muted)}
+.thm-badge-image{width:100%;height:auto;display:block}
+.thm-badge-fallback .thm-live-badge{margin-top:12px}
