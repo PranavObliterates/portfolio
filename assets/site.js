@@ -13,6 +13,3 @@
  button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';explicit=true;try{localStorage.setItem('portfolio-theme',next);}catch(_){}apply(next);});
  const onSystemChange=e=>{if(!explicit)apply(e.matches?'dark':'light');};if(scheme.addEventListener)scheme.addEventListener('change',onSystemChange);else if(scheme.addListener)scheme.addListener(onSystemChange);
 })();
-
-/* Show the remote static badge only after it has actually loaded. */
-(function(){const img=document.querySelector('[data-thm-badge-image]');if(!img)return;const fallback=img.parentElement.querySelector('.thm-badge-local');if(!fallback)return;function show(){if(img.naturalWidth>0){img.hidden=false;fallback.hidden=true;}}function fail(){img.hidden=true;fallback.hidden=false;}img.addEventListener('load',show);img.addEventListener('error',fail);if(img.complete){if(img.naturalWidth>0)show();else fail();}})();
