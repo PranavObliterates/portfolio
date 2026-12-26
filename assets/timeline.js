@@ -146,8 +146,8 @@
 
       const yStart=10;
       const yEnd=contactBand?Math.round(contactBand.offsetTop+28):H-24;
-      const spineX=mobile?10:18;
-      const leftLimitX=mobile?3:5;
+      const spineX=mobile?7:18;
+      const leftLimitX=mobile?2:5;
       const rightX=W-18;
       const rightLimitX=W-5;
 
@@ -239,25 +239,25 @@
       const d2=dividers[2]||Math.round(H*0.82);
 
       if(mobile){
-        // Slim single-edge timeline for phones: tight micro-branches inside gutter
+        // Slim single-edge timeline for phones: stays strictly inside outer gutter
         addBranch([
           [spineX,Math.round(d0*0.42)],
-          [spineX+4.5,Math.round(d0*0.42)+26],
-          [spineX+9.5,Math.round(d0*0.42)+56]
+          [spineX+2.5,Math.round(d0*0.42)+24],
+          [spineX+5.5,Math.round(d0*0.42)+50]
         ],{span:220});
 
         // Hidden Easter egg node on middle mobile micro-branch
         const eggY=Math.round(d0+(d1-d0)*0.42);
         addBranch([
-          [spineX,eggY-38],
-          [spineX+5.5,eggY-14],
-          [spineX+11,eggY+12]
+          [spineX,eggY-34],
+          [spineX+3,eggY-12],
+          [spineX+6,eggY+10]
         ],{span:230,egg:true,side:'left'});
 
         addBranch([
           [spineX,Math.round(d1+(d2-d1)*0.45)],
-          [spineX+4,Math.round(d1+(d2-d1)*0.45)+28],
-          [spineX+8.5,Math.round(d1+(d2-d1)*0.45)+58]
+          [spineX+2.5,Math.round(d1+(d2-d1)*0.45)+24],
+          [spineX+5,Math.round(d1+(d2-d1)*0.45)+50]
         ],{span:220,secondary:true});
       }else{
         // Desktop asymmetric organic branches in left & right margins
