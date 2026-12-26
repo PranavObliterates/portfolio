@@ -382,35 +382,36 @@
   }
 
   /* =========================================================================
-     2. CONTACT PAGE: 6.5s retro 3D orange TV multi-branch breakout clip
+     2. CONTACT PAGE: 6.0s retro 3D orange TV forward-only breakout clip
      ========================================================================= */
   function initContactClip(){
     const panel=document.querySelector('[data-trace-clip]');
     if(!panel)return;
 
     const specs=[
-      {id:'tc-main',start:0.0,dur:1.65},
-      {id:'tc-b1',start:0.65,dur:0.95},
-      {id:'tc-left-out',start:1.05,dur:1.35},
-      {id:'tc-b2',start:0.95,dur:1.15},
-      {id:'tc-b2a',start:1.65,dur:0.85},
-      {id:'tc-bottom-out2',start:2.15,dur:1.45},
-      {id:'tc-b3',start:1.2,dur:1.05},
-      {id:'tc-top-left-out',start:1.75,dur:1.85},
-      {id:'tc-top-left-twig',start:2.7,dur:1.15},
-      {id:'tc-b4',start:1.5,dur:1.15},
-      {id:'tc-bottom-out1',start:2.25,dur:1.75},
-      {id:'tc-bottom-out1a',start:3.25,dur:1.1},
-      {id:'tc-nexus',start:1.65,dur:2.05},
-      {id:'tc-breach-main',start:3.65,dur:1.35},
-      {id:'tc-breach-fork1',start:4.25,dur:1.05},
-      {id:'tc-breach-fork2',start:4.5,dur:1.05},
-      {id:'tc-right-out1',start:2.05,dur:2.25},
-      {id:'tc-right-out1a',start:3.55,dur:1.25},
-      {id:'tc-b5',start:2.2,dur:0.95},
-      {id:'tc-b6',start:2.35,dur:0.95},
-      {id:'tc-right-out2',start:2.65,dur:2.05},
-      {id:'tc-right-out2a',start:4.05,dur:1.0}
+      {id:'tc-main',start:0.0,dur:1.6},
+      {id:'tc-u1-in',start:0.55,dur:0.85},
+      {id:'tc-u1-out',start:1.38,dur:1.35},
+      {id:'tc-u1-fork',start:2.15,dur:1.05},
+      {id:'tc-d1-in',start:0.75,dur:0.9},
+      {id:'tc-d1-out',start:1.62,dur:1.35},
+      {id:'tc-d1-fork',start:2.4,dur:1.0},
+      {id:'tc-u2-in',start:0.95,dur:1.05},
+      {id:'tc-d2-in',start:1.15,dur:1.05},
+      {id:'tc-u3-in',start:1.3,dur:1.4},
+      {id:'tc-u3-out',start:2.68,dur:1.45},
+      {id:'tc-u3-fork1',start:3.35,dur:1.15},
+      {id:'tc-u3-fork2',start:3.8,dur:1.05},
+      {id:'tc-d3-in',start:1.55,dur:1.1},
+      {id:'tc-d3-out',start:2.62,dur:1.4},
+      {id:'tc-d3-fork',start:3.45,dur:1.05},
+      {id:'tc-u4-in',start:1.85,dur:1.0},
+      {id:'tc-u4-out',start:2.82,dur:1.65},
+      {id:'tc-u4-fork',start:3.8,dur:1.15},
+      {id:'tc-mid-out1',start:2.1,dur:1.7},
+      {id:'tc-mid-twig',start:3.1,dur:1.1},
+      {id:'tc-d4-in',start:2.25,dur:0.95},
+      {id:'tc-d4-out',start:3.18,dur:1.5}
     ];
 
     const tracks=[];
@@ -421,26 +422,33 @@
     if(!tracks.length)return;
 
     const dots=[
-      {el:panel.querySelector('#tc-dot-1'),at:0.6},
-      {el:panel.querySelector('#tc-dot-2'),at:1.15},
-      {el:panel.querySelector('#tc-dot-3'),at:1.6},
-      {el:panel.querySelector('#tc-dot-4'),at:2.0},
-      {el:panel.querySelector('#tc-dot-5'),at:2.55},
-      {el:panel.querySelector('#tc-tip-1'),at:3.5},
-      {el:panel.querySelector('#tc-tip-2'),at:4.95},
-      {el:panel.querySelector('#tc-tip-3'),at:4.25},
-      {el:panel.querySelector('#tc-tip-4'),at:4.65},
-      {el:panel.querySelector('#tc-tip-5'),at:3.95},
-      {el:panel.querySelector('#tc-tip-6'),at:2.35}
+      {el:panel.querySelector('#tc-dot-1'),at:0.5},
+      {el:panel.querySelector('#tc-dot-2'),at:1.25},
+      {el:panel.querySelector('#tc-dot-3'),at:1.8},
+      {el:panel.querySelector('#tc-dot-4'),at:2.05},
+      {el:panel.querySelector('#tc-tip-1'),at:2.7},
+      {el:panel.querySelector('#tc-tip-2'),at:4.1},
+      {el:panel.querySelector('#tc-tip-3'),at:4.45},
+      {el:panel.querySelector('#tc-tip-4'),at:3.75},
+      {el:panel.querySelector('#tc-tip-5'),at:2.95},
+      {el:panel.querySelector('#tc-tip-6'),at:4.0},
+      {el:panel.querySelector('#tc-tip-7'),at:4.65}
     ];
 
-    const reticle1=panel.querySelector('#tc-reticle');
-    const reticle2=panel.querySelector('#tc-reticle-2');
-    const led=panel.querySelector('#tc-led');
-    const alertEl=panel.querySelector('.trace-alert');
-    const replayBtn=panel.querySelector('.trace-replay');
+    const reticles=[
+      {el:panel.querySelector('#tc-reticle-1'),at:1.38},
+      {el:panel.querySelector('#tc-reticle-2'),at:2.68},
+      {el:panel.querySelector('#tc-reticle-3'),at:2.82},
+      {el:panel.querySelector('#tc-reticle-4'),at:1.62},
+      {el:panel.querySelector('#tc-reticle-5'),at:2.62}
+    ];
 
-    const DURATION=6500;
+    const led=panel.querySelector('#tc-led');
+    const dials=Array.from(panel.querySelectorAll('.tv-dial'));
+    const alertEl=panel.querySelector('.trace-alert');
+    const replayBtns=Array.from(panel.querySelectorAll('[data-trace-replay]'));
+
+    const DURATION=6000;
     let rafId=0;
     let startTime=0;
     let hasPlayed=false;
@@ -462,10 +470,12 @@
         const d=dots[i];
         if(d.el)d.el.style.opacity=s>=d.at?'1':'0';
       }
-      if(reticle1)reticle1.style.opacity=s>=3.65?String(clamp((s-3.65)/0.3,0,1)):'0';
-      if(reticle2)reticle2.style.opacity=s>=2.3?String(clamp((s-2.3)/0.3,0,1)):'0';
-      if(led)led.classList.toggle('is-alarm',s>=3.75);
-      if(alertEl)alertEl.classList.toggle('is-visible',s>=4.45);
+      for(let i=0;i<reticles.length;i++){
+        const r=reticles[i];
+        if(r.el)r.el.style.opacity=s>=r.at?String(clamp((s-r.at)/0.28,0,1)):'0';
+      }
+      if(led)led.classList.toggle('is-alarm',s>=2.75);
+      if(alertEl)alertEl.classList.toggle('is-visible',s>=3.35);
     }
 
     function showStaticFinal(){
@@ -495,12 +505,17 @@
       rafId=requestAnimationFrame(tick);
     }
 
-    if(replayBtn){
-      replayBtn.addEventListener('click',()=>{
+    replayBtns.forEach((btn,idx)=>{
+      btn.addEventListener('click',()=>{
         hasPlayed=true;
+        const dial=dials[idx]||dials[0];
+        if(dial){
+          dial.classList.add('is-turning');
+          setTimeout(()=>dial.classList.remove('is-turning'),300);
+        }
         play();
       });
-    }
+    });
 
     if(isReduced()){
       showStaticFinal();
