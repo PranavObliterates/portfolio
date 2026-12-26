@@ -168,16 +168,16 @@ figcaption a{font-weight:600}
 @media print{.reveal-ready .section,.reveal-ready .stats{opacity:1!important;transform:none!important}}
 
 /* Official TryHackMe live embed. No nested frame or synthetic badge. */
-.thm-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.thm-showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .thm-showcase-copy h2{margin-bottom:12px}
-.thm-showcase-copy p:not(.eyebrow){max-width:65ch;margin-bottom:0}
-.thm-showcase-media{width:100%;max-width:540px;min-width:0}
-.thm-live-badge{width:100%;max-width:540px;min-width:0;min-height:0}
-.thm-live-badge iframe{display:block;width:100%!important;max-width:100%!important;height:250px!important;min-height:250px;border:0!important;margin:0!important}
+.thm-showcase-copy p:not(.eyebrow){max-width:58ch;margin-bottom:16px}
+.thm-showcase-media{width:100%;max-width:400px;min-width:0}
+.thm-live-badge{width:100%;max-width:400px;min-width:0;min-height:0}
+.thm-live-badge iframe{display:block;width:100%!important;max-width:400px!important;height:172px!important;min-height:0;border:0!important;margin:0!important}
 .thm-live-badge img,.thm-live-badge svg{display:block;max-width:100%;height:auto}
-.thm-profile-link{display:inline-block;margin-top:14px}
-@media(min-width:761px){.thm-showcase{grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(32px,6vw,80px);align-items:center}}
-@media(max-width:540px){.thm-live-badge iframe{height:250px!important;min-height:250px}}
+.thm-profile-link{display:inline-block;margin-top:4px}
+@media(min-width:761px){.thm-showcase{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,6vw,80px);align-items:center}.thm-showcase-media{justify-self:end}}
+@media(max-width:540px){.thm-live-badge iframe{height:172px!important}}
 
 /* Themed cursor (mouse only) */
 @media (hover:hover) and (pointer:fine){
