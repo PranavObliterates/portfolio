@@ -382,32 +382,65 @@
   }
 
   /* =========================================================================
-     2. CONTACT PAGE: 6-second analog plotter clip with replay & hold-last-frame
+     2. CONTACT PAGE: 6.5s retro 3D orange TV multi-branch breakout clip
      ========================================================================= */
   function initContactClip(){
     const panel=document.querySelector('[data-trace-clip]');
     if(!panel)return;
 
-    const mainPath=panel.querySelector('#tc-main');
-    const subPath=panel.querySelector('#tc-sub');
-    const nexusPath=panel.querySelector('#tc-nexus');
-    const breachPath=panel.querySelector('#tc-breach');
-    const dotA=panel.querySelector('#tc-dot-a');
-    const dotB=panel.querySelector('#tc-dot-b');
-    const dotSub=panel.querySelector('#tc-dot-sub');
-    const reticle=panel.querySelector('#tc-reticle');
+    const specs=[
+      {id:'tc-main',start:0.0,dur:1.65},
+      {id:'tc-b1',start:0.65,dur:0.95},
+      {id:'tc-left-out',start:1.05,dur:1.35},
+      {id:'tc-b2',start:0.95,dur:1.15},
+      {id:'tc-b2a',start:1.65,dur:0.85},
+      {id:'tc-bottom-out2',start:2.15,dur:1.45},
+      {id:'tc-b3',start:1.2,dur:1.05},
+      {id:'tc-top-left-out',start:1.75,dur:1.85},
+      {id:'tc-top-left-twig',start:2.7,dur:1.15},
+      {id:'tc-b4',start:1.5,dur:1.15},
+      {id:'tc-bottom-out1',start:2.25,dur:1.75},
+      {id:'tc-bottom-out1a',start:3.25,dur:1.1},
+      {id:'tc-nexus',start:1.65,dur:2.05},
+      {id:'tc-breach-main',start:3.65,dur:1.35},
+      {id:'tc-breach-fork1',start:4.25,dur:1.05},
+      {id:'tc-breach-fork2',start:4.5,dur:1.05},
+      {id:'tc-right-out1',start:2.05,dur:2.25},
+      {id:'tc-right-out1a',start:3.55,dur:1.25},
+      {id:'tc-b5',start:2.2,dur:0.95},
+      {id:'tc-b6',start:2.35,dur:0.95},
+      {id:'tc-right-out2',start:2.65,dur:2.05},
+      {id:'tc-right-out2a',start:4.05,dur:1.0}
+    ];
+
+    const tracks=[];
+    specs.forEach(sp=>{
+      const el=panel.querySelector('#'+sp.id);
+      if(el)tracks.push({el,len:el.getTotalLength(),start:sp.start,dur:sp.dur});
+    });
+    if(!tracks.length)return;
+
+    const dots=[
+      {el:panel.querySelector('#tc-dot-1'),at:0.6},
+      {el:panel.querySelector('#tc-dot-2'),at:1.15},
+      {el:panel.querySelector('#tc-dot-3'),at:1.6},
+      {el:panel.querySelector('#tc-dot-4'),at:2.0},
+      {el:panel.querySelector('#tc-dot-5'),at:2.55},
+      {el:panel.querySelector('#tc-tip-1'),at:3.5},
+      {el:panel.querySelector('#tc-tip-2'),at:4.95},
+      {el:panel.querySelector('#tc-tip-3'),at:4.25},
+      {el:panel.querySelector('#tc-tip-4'),at:4.65},
+      {el:panel.querySelector('#tc-tip-5'),at:3.95},
+      {el:panel.querySelector('#tc-tip-6'),at:2.35}
+    ];
+
+    const reticle1=panel.querySelector('#tc-reticle');
+    const reticle2=panel.querySelector('#tc-reticle-2');
+    const led=panel.querySelector('#tc-led');
     const alertEl=panel.querySelector('.trace-alert');
     const replayBtn=panel.querySelector('.trace-replay');
-    if(!mainPath||!subPath||!nexusPath||!breachPath||!alertEl)return;
 
-    const L={
-      main:mainPath.getTotalLength(),
-      sub:subPath.getTotalLength(),
-      nexus:nexusPath.getTotalLength(),
-      breach:breachPath.getTotalLength()
-    };
-
-    const DURATION=6000;
+    const DURATION=6500;
     let rafId=0;
     let startTime=0;
     let hasPlayed=false;
@@ -420,23 +453,19 @@
 
     function renderFrame(ms){
       const s=ms/1000;
-      const pMain=analogEase(s/1.9);
-      const pSub=analogEase((s-1.35)/1.45);
-      const pNexus=analogEase((s-1.95)/2.75);
-      const pBreach=analogEase((s-4.65)/0.55);
-
-      setDash(mainPath,L.main,pMain);
-      setDash(subPath,L.sub,pSub);
-      setDash(nexusPath,L.nexus,pNexus);
-      setDash(breachPath,L.breach,pBreach);
-
-      if(dotA)dotA.style.opacity=pMain>0.34?'1':'0';
-      if(dotB)dotB.style.opacity=pMain>0.46?'1':'0';
-      if(dotSub)dotSub.style.opacity=pSub>0.9?'1':'0';
-      if(reticle)reticle.style.opacity=s>=4.65?String(clamp((s-4.65)/0.35,0,1)):'0';
-
-      const alertVisible=s>=5.05;
-      alertEl.classList.toggle('is-visible',alertVisible);
+      for(let i=0;i<tracks.length;i++){
+        const t=tracks[i];
+        const p=analogEase((s-t.start)/t.dur);
+        setDash(t.el,t.len,p);
+      }
+      for(let i=0;i<dots.length;i++){
+        const d=dots[i];
+        if(d.el)d.el.style.opacity=s>=d.at?'1':'0';
+      }
+      if(reticle1)reticle1.style.opacity=s>=3.65?String(clamp((s-3.65)/0.3,0,1)):'0';
+      if(reticle2)reticle2.style.opacity=s>=2.3?String(clamp((s-2.3)/0.3,0,1)):'0';
+      if(led)led.classList.toggle('is-alarm',s>=3.75);
+      if(alertEl)alertEl.classList.toggle('is-visible',s>=4.45);
     }
 
     function showStaticFinal(){
@@ -485,7 +514,7 @@
             io.unobserve(panel);
           }
         });
-      },{threshold:0.35});
+      },{threshold:0.3});
       io.observe(panel);
     }else{
       hasPlayed=true;
