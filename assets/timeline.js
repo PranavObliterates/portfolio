@@ -12,6 +12,10 @@
 
   /* =========================================================================
      CONTACT PAGE: TVA Chrono Monitor in-screen branching timeline clip
+     - No autoplay on load or on form focus
+     - Starts once when visitor begins typing in Name (does not restart per key)
+     - Bottom monitor buttons play/replay from the beginning
+     - Respects prefers-reduced-motion with a usable static state
      ========================================================================= */
   function initContactClip(){
     const panel=document.querySelector('[data-trace-clip]');
@@ -58,19 +62,20 @@
     });
     if(!tracks.length)return;
 
-    const knobs=panel.querySelector('#tva-knobs');
-    const svg=panel.querySelector('.trace-svg');
+    const knobEls=Array.from(panel.querySelectorAll('.tva-knob'));
     const alertEl=panel.querySelector('.trace-alert');
     const replayBtns=Array.from(panel.querySelectorAll('[data-trace-replay]'));
+    const nameInput=document.getElementById('contact-name');
 
     const reduceQuery=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
     let reducedMotion=reduceQuery?reduceQuery.matches:false;
 
     const DURATION=4400;
-    const ALERT_AT=3.95; // show Nexus event detected after timeline branches finish growing
+    const ALERT_AT=3.95; // show Nexus event detected after timeline finishes growing
     let rafId=0;
     let startTime=0;
-    let hasPlayed=false;
+    let hasTriggeredByName=false;
+    let playCount=0;
 
     function setDash(path,len,progress){
       const p=clamp(progress,0,1);
@@ -102,6 +107,8 @@
     }
 
     function play(){
+      playCount+=1;
+      panel.dataset.tracePlays=String(playCount);
       if(reducedMotion){
         showStaticFinal();
         return;
@@ -125,47 +132,47 @@
       rafId=requestAnimationFrame(tick);
     }
 
-    function triggerOnce(){
-      if(hasPlayed)return;
-      hasPlayed=true;
-      play();
+    function pulseKnob(idx){
+      const knob=knobEls[idx]||knobEls[1]||knobEls[0];
+      if(!knob)return;
+      knob.classList.remove('is-pressed');
+      void knob.getBoundingClientRect();
+      knob.classList.add('is-pressed');
+      setTimeout(()=>knob.classList.remove('is-pressed'),200);
     }
 
-    function pulseKnobs(){
-      if(!knobs)return;
-      knobs.classList.remove('is-pressed');
-      void knobs.getBoundingClientRect();
-      knobs.classList.add('is-pressed');
-      setTimeout(()=>knobs.classList.remove('is-pressed'),220);
+    // Start once when the visitor begins typing their name (not on focus, not restarted per keystroke)
+    if(nameInput){
+      nameInput.addEventListener('input',()=>{
+        if(hasTriggeredByName)return;
+        if(nameInput.value.trim().length>0){
+          hasTriggeredByName=true;
+          play();
+        }
+      });
     }
 
-    replayBtns.forEach(btn=>{
-      if(knobs){
-        btn.addEventListener('pointerenter',()=>knobs.classList.add('is-hover'));
-        btn.addEventListener('pointerleave',()=>knobs.classList.remove('is-hover'));
-        btn.addEventListener('focus',()=>knobs.classList.add('is-hover'));
-        btn.addEventListener('blur',()=>knobs.classList.remove('is-hover'));
+    // Bottom monitor buttons always play/replay from the beginning
+    replayBtns.forEach((btn,idx)=>{
+      const knob=knobEls[idx]||knobEls[1]||knobEls[0];
+      if(knob){
+        btn.addEventListener('pointerenter',()=>knob.classList.add('is-hover'));
+        btn.addEventListener('pointerleave',()=>knob.classList.remove('is-hover'));
+        btn.addEventListener('focus',()=>knob.classList.add('is-hover'));
+        btn.addEventListener('blur',()=>knob.classList.remove('is-hover'));
       }
       btn.addEventListener('click',e=>{
         e.preventDefault();
-        hasPlayed=true;
-        pulseKnobs();
+        e.stopPropagation();
+        pulseKnob(idx);
         play();
       });
     });
 
-    if(svg){
-      svg.addEventListener('click',()=>{
-        hasPlayed=true;
-        pulseKnobs();
-        play();
-      });
-    }
-
     if(reduceQuery){
       const onReduceChange=e=>{
         reducedMotion=e.matches;
-        if(reducedMotion){
+        if(reducedMotion&&panel.dataset.traceState==='playing'){
           showStaticFinal();
         }
       };
@@ -173,32 +180,10 @@
       else if(reduceQuery.addListener)reduceQuery.addListener(onReduceChange);
     }
 
-    if(reducedMotion){
-      hasPlayed=true;
-      showStaticFinal();
-      return;
-    }
-
-    // Start hidden at frame 0, then play once visible
+    // Initial state: idle (do not autoplay on load or form focus)
     renderFrame(0);
-    panel.dataset.traceState='ready';
-    const rect=panel.getBoundingClientRect();
-    const vh=window.innerHeight||800;
-    if(rect.top<vh*0.95&&rect.bottom>0){
-      requestAnimationFrame(triggerOnce);
-    }else if('IntersectionObserver' in window){
-      const io=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-          if(entry.isIntersecting){
-            triggerOnce();
-            io.unobserve(panel);
-          }
-        });
-      },{threshold:0.1});
-      io.observe(panel);
-    }else{
-      requestAnimationFrame(triggerOnce);
-    }
+    panel.dataset.traceState='idle';
+    panel.dataset.tracePlays='0';
   }
 
   if(document.readyState==='loading'){

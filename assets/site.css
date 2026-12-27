@@ -214,23 +214,26 @@ input:not([type=checkbox]),textarea{cursor:text}
 .contact-side{display:grid;gap:24px;align-content:start;min-width:0}
 .trace-panel{margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
 .trace-tv-stage{position:relative;overflow:hidden}
-.trace-svg{display:block;width:100%;height:auto;position:relative;z-index:1;cursor:pointer}
+.trace-svg{display:block;width:100%;height:auto;position:relative;z-index:1}
 .tva-shadow{fill:rgba(16,12,8,.22)}
 :root[data-theme="dark"] .tva-shadow{fill:rgba(0,0,0,.52)}
-.tva-knobs{transition:transform .2s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center top}
-.tva-knobs.is-hover rect{stroke:#c6ab70}
-.tva-knobs.is-pressed{transform:translateY(-2px)}
-.tva-replay-hit{position:absolute;left:50%;bottom:5.2%;transform:translateX(-50%);width:22%;height:14%;min-width:64px;min-height:36px;z-index:4;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tva-replay-hit:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.tva-redline{fill:none;stroke:#c9492f;stroke-opacity:.9;stroke-width:2.35;stroke-linecap:round}
+.tva-knob{transition:transform .18s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center top}
+.tva-knob.is-hover rect{stroke:#ffba75}
+.tva-knob.is-pressed{transform:translateY(-2.2px)}
+.tva-knob-btn{position:absolute;bottom:3.5%;transform:translateX(-50%);width:10%;height:15%;min-width:28px;min-height:32px;z-index:5;padding:0;border:0;border-radius:6px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tva-knob-btn-1{left:44.4%}
+.tva-knob-btn-2{left:50%}
+.tva-knob-btn-3{left:55.6%}
+.tva-knob-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tva-redline{fill:none;stroke:#c9492f;stroke-opacity:.92;stroke-width:2.35;stroke-linecap:round}
 .tva-redline-glow{fill:none;stroke:#e05638;stroke-opacity:.28;stroke-width:5.5;stroke-linecap:round}
-.tva-main-glow{fill:none;stroke:#e5a94c;stroke-opacity:.36;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
-.tva-main{fill:none;stroke:#f4e6c4;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round}
-.tva-branch{fill:none;stroke:#d9953e;stroke-opacity:.9;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.tva-branch-warm{fill:none;stroke:#d47832;stroke-opacity:.88;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tva-branch-fork{fill:none;stroke:#c9652d;stroke-opacity:.82;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.tva-screen-mark{fill:#c95430;fill-opacity:.72;font:700 8.5px/1 var(--mono);letter-spacing:.12em}
-.trace-alert{position:absolute;left:16.5%;bottom:25.5%;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid #d4523b;border-radius:2px;background:rgba(16,12,9,.9);color:#f07860;font:600 .66rem/1.3 var(--mono);letter-spacing:.05em;opacity:0;transform:translateY(3px);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+.tva-main-glow{fill:none;stroke:#e5a94c;stroke-opacity:.38;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+.tva-main{fill:none;stroke:#f5e8c8;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round}
+.tva-branch{fill:none;stroke:#e09a3e;stroke-opacity:.92;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tva-branch-warm{fill:none;stroke:#d97a30;stroke-opacity:.9;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tva-branch-fork{fill:none;stroke:#ce662c;stroke-opacity:.85;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.tva-screen-mark{fill:#c95430;fill-opacity:.76;font:700 8.5px/1 var(--mono);letter-spacing:.12em}
+.trace-alert{position:absolute;left:16.5%;bottom:25.5%;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid #d4523b;border-radius:2px;background:rgba(10,9,8,.92);color:#f07860;font:600 .66rem/1.3 var(--mono);letter-spacing:.05em;opacity:0;transform:translateY(3px);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
 .trace-alert.is-visible{opacity:1;transform:none}
 .trace-alert-dot{width:6px;height:6px;border-radius:50%;background:#e0523c;flex:none}
 .tva-monitor-label{display:block;border-top:0;padding-top:0;margin:6px 0 0;text-align:center;color:var(--muted);font:600 .78rem/1.2 var(--mono);letter-spacing:.26em;text-transform:uppercase}
