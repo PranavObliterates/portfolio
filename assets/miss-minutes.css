@@ -1,0 +1,209 @@
+/* Miss Minutes holographic companion on Contact page */
+.contact-form-card{position:relative;margin-top:76px}
+@media(max-width:860px){.contact-form-card{margin-top:84px}}
+
+.mm-companion{
+  position:absolute;
+  left:16px;
+  bottom:100%;
+  width:96px;
+  height:92.8px;
+  z-index:12;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+  cursor:grab;
+  will-change:left,top,width,height;
+}
+.mm-companion.is-dragging{cursor:grabbing;z-index:20}
+.mm-companion.is-resizing{cursor:nwse-resize;z-index:20}
+.mm-companion.is-dismissed{display:none!important}
+
+.mm-svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 5px rgba(232,122,36,.24));
+}
+:root[data-theme="dark"] .mm-svg{
+  filter:drop-shadow(0 0 6px rgba(240,140,46,.32)) drop-shadow(0 2px 6px rgba(0,0,0,.45));
+}
+
+/* Subtle retro holographic scanline shimmer */
+.mm-holo-flicker{
+  animation:mmHoloFlicker 4.8s ease-in-out infinite;
+}
+@keyframes mmHoloFlicker{
+  0%,100%{opacity:.95}
+  48%{opacity:.98}
+  50%{opacity:.88}
+  52%{opacity:.97}
+}
+
+/* Body gentle stride bob */
+.mm-body-group{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+}
+.mm-companion.is-walking .mm-body-group{
+  animation:mmWalkBob .56s ease-in-out infinite;
+}
+@keyframes mmWalkBob{
+  0%,100%{transform:translateY(0) rotate(-1.5deg)}
+  25%{transform:translateY(-2.4px) rotate(0deg)}
+  50%{transform:translateY(0) rotate(1.5deg)}
+  75%{transform:translateY(-2.4px) rotate(0deg)}
+}
+
+/* Visible arm waving (always active when not paused / reduced-motion) */
+.mm-arm-left{
+  transform-box:view-box;
+  transform-origin:40px 96px;
+  animation:mmWaveLeft 1.15s ease-in-out infinite;
+}
+.mm-arm-right{
+  transform-box:view-box;
+  transform-origin:140px 96px;
+  animation:mmWaveRight .92s ease-in-out infinite;
+}
+@keyframes mmWaveLeft{
+  0%,100%{transform:rotate(10deg)}
+  50%{transform:rotate(-22deg)}
+}
+@keyframes mmWaveRight{
+  0%,100%{transform:rotate(-16deg)}
+  50%{transform:rotate(24deg)}
+}
+
+/* Clear walking stride on legs & shoes, keeping planted foot on y=200 */
+.mm-leg-left{
+  transform-box:view-box;
+  transform-origin:75px 141px;
+}
+.mm-leg-right{
+  transform-box:view-box;
+  transform-origin:105px 141px;
+}
+.mm-companion.is-walking .mm-leg-left{
+  animation:mmStepLeft .56s ease-in-out infinite;
+}
+.mm-companion.is-walking .mm-leg-right{
+  animation:mmStepRight .56s ease-in-out infinite;
+}
+@keyframes mmStepLeft{
+  0%{transform:rotate(-13deg) translateY(-2.5px)}
+  25%{transform:rotate(0deg) translateY(0)}
+  50%{transform:rotate(12deg) translateY(0)}
+  75%{transform:rotate(0deg) translateY(-1.2px)}
+  100%{transform:rotate(-13deg) translateY(-2.5px)}
+}
+@keyframes mmStepRight{
+  0%{transform:rotate(12deg) translateY(0)}
+  25%{transform:rotate(0deg) translateY(-1.2px)}
+  50%{transform:rotate(-13deg) translateY(-2.5px)}
+  75%{transform:rotate(0deg) translateY(0)}
+  100%{transform:rotate(12deg) translateY(0)}
+}
+
+/* Shoes face walking direction without mirroring the clock face */
+.mm-shoe-flip{
+  transform-box:view-box;
+  transform-origin:90px 190px;
+  transition:transform .16s ease;
+}
+.mm-companion.is-facing-left .mm-shoe-flip{
+  transform:scaleX(-1);
+}
+
+/* Pause motion during drag, resize, or explicit interaction */
+.mm-companion.is-paused .mm-body-group,
+.mm-companion.is-paused .mm-arm-left,
+.mm-companion.is-paused .mm-arm-right,
+.mm-companion.is-paused .mm-leg-left,
+.mm-companion.is-paused .mm-leg-right{
+  animation-play-state:paused!important;
+}
+
+/* Control buttons: dismiss (top-right) & proportional resize handle (top-left) */
+.mm-ctrl{
+  position:absolute;
+  width:22px;
+  height:22px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(212,110,34,.72);
+  background:rgba(248,243,234,.92);
+  color:#5b2408;
+  display:grid;
+  place-items:center;
+  font:700 13px/1 var(--mono,monospace);
+  opacity:.72;
+  transition:opacity .16s ease,background-color .16s ease,transform .16s ease;
+  z-index:3;
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+:root[data-theme="dark"] .mm-ctrl{
+  background:rgba(19,27,22,.92);
+  border-color:rgba(240,148,64,.7);
+  color:#f5bc7a;
+}
+.mm-companion:hover .mm-ctrl,
+.mm-companion:focus-within .mm-ctrl,
+.mm-companion.is-dragging .mm-ctrl,
+.mm-companion.is-resizing .mm-ctrl,
+.mm-ctrl:hover,
+.mm-ctrl:focus-visible{
+  opacity:1;
+}
+.mm-ctrl:focus-visible{
+  outline:2px solid var(--amber,#d49238);
+  outline-offset:2px;
+}
+.mm-dismiss{
+  top:-4px;
+  right:-4px;
+  cursor:pointer;
+}
+.mm-dismiss:hover{
+  background:#d64c3e;
+  border-color:#d64c3e;
+  color:#fff;
+}
+.mm-resize{
+  top:-4px;
+  left:-4px;
+  cursor:nwse-resize;
+}
+.mm-resize:hover{
+  background:rgba(232,122,36,.22);
+}
+
+/* Expanded invisible tap area for touch devices without changing visual size */
+.mm-ctrl::after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+}
+
+@media(max-width:540px){
+  .mm-companion{
+    width:78px;
+    height:75.4px;
+  }
+}
+
+/* Reduced motion: stop walking, waving, and flicker while keeping clock live */
+@media(prefers-reduced-motion:reduce){
+  .mm-holo-flicker,
+  .mm-body-group,
+  .mm-arm-left,
+  .mm-arm-right,
+  .mm-leg-left,
+  .mm-leg-right{
+    animation:none!important;
+  }
+  .mm-shoe-flip{transition:none}
+}

@@ -57,14 +57,7 @@
       {el:panel.querySelector('#tc-dot-1'),at:0.5},
       {el:panel.querySelector('#tc-dot-2'),at:1.25},
       {el:panel.querySelector('#tc-dot-3'),at:1.8},
-      {el:panel.querySelector('#tc-dot-4'),at:2.05},
-      {el:panel.querySelector('#tc-tip-1'),at:2.7},
-      {el:panel.querySelector('#tc-tip-2'),at:4.1},
-      {el:panel.querySelector('#tc-tip-3'),at:4.45},
-      {el:panel.querySelector('#tc-tip-4'),at:3.75},
-      {el:panel.querySelector('#tc-tip-5'),at:2.95},
-      {el:panel.querySelector('#tc-tip-6'),at:4.0},
-      {el:panel.querySelector('#tc-tip-7'),at:4.65}
+      {el:panel.querySelector('#tc-dot-4'),at:2.05}
     ];
 
     const reticles=[
@@ -87,6 +80,13 @@
 
     function setDash(path,len,progress){
       const p=clamp(progress,0,1);
+      if(p<=0.001){
+        path.style.opacity='0';
+        path.style.strokeDasharray=len.toFixed(1);
+        path.style.strokeDashoffset=len.toFixed(1);
+        return;
+      }
+      path.style.opacity='';
       path.style.strokeDasharray=len.toFixed(1);
       path.style.strokeDashoffset=(len*(1-p)).toFixed(1);
     }
