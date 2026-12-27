@@ -6,8 +6,8 @@
   position:absolute;
   left:16px;
   bottom:100%;
-  width:96px;
-  height:92.8px;
+  width:98px;
+  height:94.73px;
   z-index:12;
   user-select:none;
   -webkit-user-select:none;
@@ -40,90 +40,6 @@
   48%{opacity:.98}
   50%{opacity:.88}
   52%{opacity:.97}
-}
-
-/* Body gentle stride bob */
-.mm-body-group{
-  transform-box:fill-box;
-  transform-origin:center bottom;
-}
-.mm-companion.is-walking .mm-body-group{
-  animation:mmWalkBob .56s ease-in-out infinite;
-}
-@keyframes mmWalkBob{
-  0%,100%{transform:translateY(0) rotate(-1.5deg)}
-  25%{transform:translateY(-2.4px) rotate(0deg)}
-  50%{transform:translateY(0) rotate(1.5deg)}
-  75%{transform:translateY(-2.4px) rotate(0deg)}
-}
-
-/* Visible arm waving (always active when not paused / reduced-motion) */
-.mm-arm-left{
-  transform-box:view-box;
-  transform-origin:40px 96px;
-  animation:mmWaveLeft 1.15s ease-in-out infinite;
-}
-.mm-arm-right{
-  transform-box:view-box;
-  transform-origin:140px 96px;
-  animation:mmWaveRight .92s ease-in-out infinite;
-}
-@keyframes mmWaveLeft{
-  0%,100%{transform:rotate(10deg)}
-  50%{transform:rotate(-22deg)}
-}
-@keyframes mmWaveRight{
-  0%,100%{transform:rotate(-16deg)}
-  50%{transform:rotate(24deg)}
-}
-
-/* Clear walking stride on legs & shoes, keeping planted foot on y=200 */
-.mm-leg-left{
-  transform-box:view-box;
-  transform-origin:75px 141px;
-}
-.mm-leg-right{
-  transform-box:view-box;
-  transform-origin:105px 141px;
-}
-.mm-companion.is-walking .mm-leg-left{
-  animation:mmStepLeft .56s ease-in-out infinite;
-}
-.mm-companion.is-walking .mm-leg-right{
-  animation:mmStepRight .56s ease-in-out infinite;
-}
-@keyframes mmStepLeft{
-  0%{transform:rotate(-13deg) translateY(-2.5px)}
-  25%{transform:rotate(0deg) translateY(0)}
-  50%{transform:rotate(12deg) translateY(0)}
-  75%{transform:rotate(0deg) translateY(-1.2px)}
-  100%{transform:rotate(-13deg) translateY(-2.5px)}
-}
-@keyframes mmStepRight{
-  0%{transform:rotate(12deg) translateY(0)}
-  25%{transform:rotate(0deg) translateY(-1.2px)}
-  50%{transform:rotate(-13deg) translateY(-2.5px)}
-  75%{transform:rotate(0deg) translateY(0)}
-  100%{transform:rotate(12deg) translateY(0)}
-}
-
-/* Shoes face walking direction without mirroring the clock face */
-.mm-shoe-flip{
-  transform-box:view-box;
-  transform-origin:90px 190px;
-  transition:transform .16s ease;
-}
-.mm-companion.is-facing-left .mm-shoe-flip{
-  transform:scaleX(-1);
-}
-
-/* Pause motion during drag, resize, or explicit interaction */
-.mm-companion.is-paused .mm-body-group,
-.mm-companion.is-paused .mm-arm-left,
-.mm-companion.is-paused .mm-arm-right,
-.mm-companion.is-paused .mm-leg-left,
-.mm-companion.is-paused .mm-leg-right{
-  animation-play-state:paused!important;
 }
 
 /* Control buttons: dismiss (top-right) & proportional resize handle (top-left) */
@@ -163,8 +79,8 @@
   outline-offset:2px;
 }
 .mm-dismiss{
-  top:-4px;
-  right:-4px;
+  top:-12px;
+  right:-12px;
   cursor:pointer;
 }
 .mm-dismiss:hover{
@@ -173,8 +89,8 @@
   color:#fff;
 }
 .mm-resize{
-  top:-4px;
-  left:-4px;
+  top:-12px;
+  left:-12px;
   cursor:nwse-resize;
 }
 .mm-resize:hover{
@@ -190,20 +106,14 @@
 
 @media(max-width:540px){
   .mm-companion{
-    width:78px;
-    height:75.4px;
+    width:80px;
+    height:77.33px;
   }
 }
 
-/* Reduced motion: stop walking, waving, and flicker while keeping clock live */
+/* Reduced motion: stop holographic flicker while JS stops walking & waving and keeps clock live */
 @media(prefers-reduced-motion:reduce){
-  .mm-holo-flicker,
-  .mm-body-group,
-  .mm-arm-left,
-  .mm-arm-right,
-  .mm-leg-left,
-  .mm-leg-right{
+  .mm-holo-flicker{
     animation:none!important;
   }
-  .mm-shoe-flip{transition:none}
 }
