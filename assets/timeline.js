@@ -12,10 +12,13 @@
 
   /* =========================================================================
      CONTACT PAGE: TVA Chrono Monitor in-screen branching timeline clip
-     - No autoplay on load or on form focus
+     - No autoplay on load or on form focus (idle until user acts)
      - Starts once when visitor begins typing in Name (does not restart per key)
      - Bottom monitor buttons play/replay from the beginning
-     - Respects prefers-reduced-motion with a usable static state
+     - Under prefers-reduced-motion: user-triggered playback uses a calm,
+       linear, ripple-free left-to-right progression so replay stays
+       perceptible; pressing Escape settles immediately to the static final
+       state without changing system settings.
      ========================================================================= */
   function initContactClip(){
     const panel=document.querySelector('[data-trace-clip]');
@@ -70,8 +73,9 @@
     const reduceQuery=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
     let reducedMotion=reduceQuery?reduceQuery.matches:false;
 
-    const DURATION=4400;
-    const ALERT_AT=3.95; // show Nexus event detected after timeline finishes growing
+    const NORMAL_DURATION=4400;
+    const REDUCED_DURATION=2600;
+    const ALERT_AT=3.95; // normalized to 4.4s timeline seconds; shows after branches finish growing
     let rafId=0;
     let startTime=0;
     let hasTriggeredByName=false;
@@ -90,11 +94,12 @@
       path.style.strokeDashoffset=(len*(1-p)).toFixed(1);
     }
 
-    function renderFrame(ms){
-      const s=ms/1000;
+    function renderFrame(timelineMs,isReduced){
+      const s=timelineMs/1000;
       for(let i=0;i<tracks.length;i++){
         const t=tracks[i];
-        const p=analogEase((s-t.start)/t.dur);
+        const raw=clamp((s-t.start)/t.dur,0,1);
+        const p=isReduced?raw:analogEase(raw);
         setDash(t.el,t.len,p);
       }
       if(alertEl)alertEl.classList.toggle('is-visible',s>=ALERT_AT);
@@ -102,37 +107,40 @@
 
     function showStaticFinal(){
       if(rafId){cancelAnimationFrame(rafId);rafId=0;}
-      renderFrame(DURATION);
+      renderFrame(NORMAL_DURATION,true);
       panel.dataset.traceState='static';
     }
 
     function play(){
       playCount+=1;
       panel.dataset.tracePlays=String(playCount);
-      if(reducedMotion){
-        showStaticFinal();
-        return;
-      }
       if(rafId){cancelAnimationFrame(rafId);rafId=0;}
-      startTime=0;
+
+      const isReduced=reducedMotion;
+      const runDuration=isReduced?REDUCED_DURATION:NORMAL_DURATION;
+      panel.dataset.traceMotion=isReduced?'reduced':'normal';
       panel.dataset.traceState='playing';
-      renderFrame(0);
+      startTime=0;
+      renderFrame(0,isReduced);
+
       function tick(now){
         if(!startTime)startTime=now;
         const elapsed=now-startTime;
-        if(elapsed>=DURATION){
-          renderFrame(DURATION);
+        if(elapsed>=runDuration){
+          renderFrame(NORMAL_DURATION,isReduced);
           panel.dataset.traceState='complete';
           rafId=0;
           return;
         }
-        renderFrame(elapsed);
+        const scaledMs=(elapsed/runDuration)*NORMAL_DURATION;
+        renderFrame(scaledMs,isReduced);
         rafId=requestAnimationFrame(tick);
       }
       rafId=requestAnimationFrame(tick);
     }
 
     function pulseKnob(idx){
+      if(reducedMotion)return;
       const knob=knobEls[idx]||knobEls[1]||knobEls[0];
       if(!knob)return;
       knob.classList.remove('is-pressed');
@@ -169,19 +177,25 @@
       });
     });
 
+    // Accessible reduced-motion escape hatch: Escape settles any running trace to static final state
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&panel.dataset.traceState==='playing'){
+        showStaticFinal();
+      }
+    });
+
     if(reduceQuery){
       const onReduceChange=e=>{
         reducedMotion=e.matches;
-        if(reducedMotion&&panel.dataset.traceState==='playing'){
-          showStaticFinal();
-        }
+        panel.dataset.traceMotion=reducedMotion?'reduced':'normal';
       };
       if(reduceQuery.addEventListener)reduceQuery.addEventListener('change',onReduceChange);
       else if(reduceQuery.addListener)reduceQuery.addListener(onReduceChange);
     }
 
     // Initial state: idle (do not autoplay on load or form focus)
-    renderFrame(0);
+    renderFrame(0,reducedMotion);
+    panel.dataset.traceMotion=reducedMotion?'reduced':'normal';
     panel.dataset.traceState='idle';
     panel.dataset.tracePlays='0';
   }
