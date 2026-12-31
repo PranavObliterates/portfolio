@@ -29,6 +29,8 @@ After each deployment, test /, /about, /experience, /projects, /skills, /credent
 
 For local preview use a static server with clean URL support (e.g. Wrangler dev with a suitable static assets configuration); opening individual files directly will not resolve absolute routes.
 
-## V4 visual system
+## Visual system
 
-Editorial research portfolio, inspired by the Canva design brief: https://canva.link/x8usa2jwwsdmgzo . Warm paper and dark forest themes, serif headings, numbered work entries and an original conceptual ChronoSync workflow. Native HTML/CSS/JS, no new dependencies. Change design tokens in assets/site.css. Keep assets/theme.js before CSS and preserve the themeToggle button in the shared header; it follows the operating system until explicitly switched and persists preference in localStorage. The #chronosync, #kql and #pysecure links are optional in-page anchors within /projects, not hash-based page routing. Contact form and provider configuration are unchanged.
+Light sage and dark emerald themes with a local timeline dial in `assets/dial.svg`. Keep `assets/theme.js` before CSS and preserve the theme toggle. The site follows the operating system until explicitly switched. The project anchors are `#chronosync`, `#kql` and `#webvenom`. Keep `#pysecure` as a legacy bookmark.
+
+The pages use system fonts and local artwork. The TryHackMe highlights are static and link to the official profile. If the lab count changes, update both instances on the homepage and the experience page. The KQL figure is a rounded lower bound on distinct query examples in the KQL_KC7 Markdown files. Keep it consistent with the profile README.
